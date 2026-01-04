@@ -1,0 +1,24 @@
+name: Gerar Meu APK
+on: [push] # Isso diz para o GitHub rodar sempre que você salvar algo
+
+jobs:
+  build:
+    runs-on: ubuntu-latest # Usa um computador potente com Linux
+    steps:
+      - uses: actions/checkout@v3 # Pega o seu código main.py
+
+      - name: Configurar Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Instalar Flet e Criar APK
+        run: |
+          pip install flet
+          flet build apk # O comando que faz a mágica
+
+      - name: Entregar o Arquivo Pronto
+        uses: actions/upload-artifact@v3
+        with:
+          name: SupremeTouch-APK # Nome do pacote que você vai baixar
+          path: build/apk/*.apk # Onde o APK vai estar escondido
